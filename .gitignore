@@ -5,3 +5,6 @@ tsconfig.tsbuildinfo
 
 packages/eslint/src/typegen.d.ts
 
+openspec
+
+.*/
