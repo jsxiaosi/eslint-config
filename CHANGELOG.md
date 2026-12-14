@@ -1,3 +1,8 @@
+## <small>1.0.26 (2026-12-14)</small>
+
+* build(commitlint,eslint,prettier): 📦️ 升级依赖并解决 Prettier 与列表排版规则冲突 ([f3e3e00](https://github.com/jsxiaosi/eslint-config/commit/f3e3e00))
+* chore: 添加 openspec 到 .gitignore ([54cd7c2](https://github.com/jsxiaosi/eslint-config/commit/54cd7c2))
+
 ## <small>1.0.25 (2026-07-16)</small>
 
 * chore: update pnpm workspace configuration and dependencies ([4570a62](https://github.com/jsxiaosi/eslint-config/commit/4570a62))
