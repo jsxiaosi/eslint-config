@@ -80,6 +80,7 @@ export async function stylistic(
               'stylistic/indent': 'off',
               'stylistic/indent-binary-ops': 'off',
               'stylistic/jsx-one-expression-per-line': 'off',
+              'stylistic/list-style': 'off',
               'stylistic/no-trailing-spaces': 'off',
             }
           : {}),

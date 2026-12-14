@@ -7,8 +7,7 @@ export async function markdown(
 ): Promise<TypedFlatConfigItem[]> {
   const { componentExts = [], files = [GLOB_MARKDOWN], overrides = {} } = options;
 
-  // @ts-expect-error missing types
-  const pluginMarkdown = await interopDefault(import('eslint-plugin-markdown'));
+  const pluginMarkdown = await interopDefault(import('@eslint/markdown'));
 
   return [
     {

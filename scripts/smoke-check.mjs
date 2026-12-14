@@ -34,6 +34,38 @@ async function smokeEslint() {
 
   assert.equal(result.errorCount, 0, lintSummary);
   assert.equal(result.warningCount, 0, lintSummary);
+
+  const withPrettier = await eslint.calculateConfigForFile('smoke.js');
+  assert.equal(withPrettier.rules['stylistic/list-style'][0], 0);
+  assert.equal(withPrettier.rules['prettier/prettier'][0], 2);
+
+  const standalone = new ESLint({
+    overrideConfigFile: true,
+    overrideConfig: await eslintConfig({ prettier: false }).toConfigs(),
+  });
+  const withoutPrettier = await standalone.calculateConfigForFile('smoke.js');
+  assert.equal(withoutPrettier.rules['stylistic/list-style'][0], 2);
+
+  const [markdownResult] = await eslint.lintText(
+    [
+      '# Markdown smoke check',
+      '',
+      '```js',
+      'debugger;',
+      '```',
+      '',
+      '<!-- eslint-skip -->',
+      '```js',
+      'debugger;',
+      '```',
+      '',
+    ].join('\n'),
+    { filePath: 'smoke.md' },
+  );
+  assert.deepEqual(
+    markdownResult.messages.map(({ ruleId, line }) => ({ ruleId, line })),
+    [{ ruleId: 'no-debugger', line: 4 }],
+  );
 }
 
 async function smokePrettier() {
